@@ -1,0 +1,130 @@
+<!-- Top Bar -->
+<header class="bb-topbar py-2">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div class="small text-white-50">Delivering to your doorstep • 7am–10pm</div>
+    <nav class="d-flex gap-3 small">
+      <a class="text-white-50 text-decoration-none" [routerLink]="['/login']">Login</a>
+      <a class="text-white-50 text-decoration-none" [routerLink]="['/layout/products']">Products</a>
+      <a class="text-white-50 text-decoration-none" [routerLink]="['/layout/categories']">Categories</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold bb-brand" href="#">basketly</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bbNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="bbNav">
+      <form class="d-flex ms-auto gap-2 my-2 my-lg-0" (submit)="$event.preventDefault(); onSearch()">
+        <input class="form-control form-control-lg bb-search" type="search" [(ngModel)]="searchText" name="q" placeholder="Search for fruits, veggies, staples…" />
+        <button class="btn btn-success btn-lg px-4">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="bb-hero">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-6 py-5">
+        <h1 class="display-5 fw-bold text-white">Fresh groceries delivered fast</h1>
+        <p class="lead text-white-50 mb-4">From farm-fresh fruits to daily essentials — everything you need, in minutes.</p>
+        <a class="btn btn-light btn-lg me-2" [routerLink]="['/layout/products']">Shop Now</a>
+        <a class="btn btn-outline-light btn-lg" [routerLink]="['/layout/categories']">Browse Categories</a>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block text-end">
+        <img class="img-fluid bb-hero-img" src="https://picsum.photos/seed/grocery/720/420" alt="Groceries">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="h3 m-0">Shop by Category</h2>
+      <a class="text-success text-decoration-none" [routerLink]="['/layout/categories']">View all</a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2" *ngFor="let c of categories">
+        <div class="card h-100 bb-tile">
+          <img class="card-img-top" [src]="c.img" [alt]="c.name" />
+          <div class="card-body text-center">
+            <div class="fw-semibold">{{ c.name }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Products -->
+<section class="py-4 bb-section-alt">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="h3 m-0">Popular this week</h2>
+      <a class="text-success text-decoration-none" [routerLink]="['/layout/products']">View all</a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-3" *ngFor="let p of products">
+        <div class="card h-100 bb-card">
+          <img [src]="p.img" (error)="onImgError($event)" alt="{{ p.name }}">
+
+          <div class="card-body">
+            <div class="fw-semibold bb-line-clamp">{{ p.name }}</div>
+            <div class="text-success fw-bold mt-1">₹ {{ p.price }}</div>
+            <button class="btn btn-sm btn-success w-100 mt-3">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-12 col-md-4">
+        <div class="bb-feature">
+          <div class="bb-feature-icon">🚚</div>
+          <h5>Fast Delivery</h5>
+          <p class="text-muted">Get your essentials delivered quickly to your doorstep.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="bb-feature">
+          <div class="bb-feature-icon">🛒</div>
+          <h5>Wide Selection</h5>
+          <p class="text-muted">Thousands of products across all categories.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="bb-feature">
+          <div class="bb-feature-icon">✅</div>
+          <h5>Quality Guaranteed</h5>
+          <p class="text-muted">Fresh and high-quality items, always.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bb-footer py-4">
+  <div class="container d-flex flex-column flex-md-row gap-3 justify-content-between align-items-center">
+    <div class="small text-white-50">© {{ currentYear }} basketly • All rights reserved.
+</div>
+    <div class="d-flex gap-3 small">
+      <a href="#" class="text-white-50 text-decoration-none">Privacy</a>
+      <a href="#" class="text-white-50 text-decoration-none">Terms</a>
+      <a href="#" class="text-white-50 text-decoration-none">Help</a>
+    </div>
+  </div>
+</footer>
+

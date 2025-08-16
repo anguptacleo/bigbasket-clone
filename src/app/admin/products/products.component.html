@@ -1,0 +1,105 @@
+<div class="row">
+  <!-- Main block -->
+  <div [ngClass]="isSidePanelVisible ? 'col-8' : 'col-12'">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <div class="row">
+          <div class="col-6">Product List</div>
+          <div class="col-6 text-end">
+            <button class="btn btn-sm btn-success" (click)="openSidePanel()">New</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div *ngIf="productList.length === 0">No products available.</div>
+
+       <!-- Product Cards -->
+<div class="row" *ngFor="let product of productList" style="margin-bottom: 15px;">
+  <div class="col-12">
+    <div class="card" style="width: 500px; position: relative;">
+      <img class="card-img-top" 
+           [src]="product.productImageUrl || 'assets/images/default-product.png'" 
+           alt="Product image"
+           (error)="product.productImageUrl='assets/images/default-product.png'">
+      <div class="card-img-overlay">
+        <h4 class="card-title">{{ product.productName }}</h4>
+        <p class="card-text">{{ product.productDescription }}</p>
+        <p>Price: {{ product.productPrice }}</p>
+        <p>Category ID: {{ product.categoryId }}</p>
+        
+        <a href="#" class="btn btn-danger mx-2" (click)="deleteProduct(product)">Delete</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Product Cards -->
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Side panel -->
+  <div class="col-4" *ngIf="isSidePanelVisible">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-6">
+          <label>ProductSKU</label>
+          <input type="text" class="form-control" [(ngModel)]="productObj.productSku">
+        </div>
+        <div class="col-6">
+          <label>ProductId</label>
+          <input type="text" class="form-control" [(ngModel)]="productObj.productId">
+        </div>
+        <div class="col-6">
+          <label>ProductName</label>
+          <input type="text" class="form-control" [(ngModel)]="productObj.productName">
+        </div>
+        <div class="col-6">
+          <label>ProductPrice</label>
+          <input type="text" class="form-control" [(ngModel)]="productObj.productPrice">
+        </div>
+        <div class="col-6">
+          <label>ProductShortName</label>
+          <input type="text" class="form-control" [(ngModel)]="productObj.productShortName">
+        </div>
+        <div class="col-6">
+          <label>ProductDescription</label>
+          <input type="text" class="form-control" [(ngModel)]="productObj.productDescription">
+        </div>
+        <div class="col-6">
+          <label>Date</label>
+          <input type="text" class="form-control" [(ngModel)]="productObj.createdDate">
+        </div>
+        <div class="col-6">
+          <label>Delivery Time Span</label>
+          <input type="text" class="form-control" [(ngModel)]="productObj.deliveryTimeSpan">
+        </div>
+        <div class="col-6">
+          <label>Category</label>
+          <select class="form-control" [(ngModel)]="productObj.categoryId">
+            <option *ngFor="let cat of categoryList" [value]="cat.categoryId">
+              {{ cat.categoryName }}
+            </option>
+          </select>
+        </div>
+        <div class="col-6">
+          <label>Image URL</label>
+          <input type="text" class="form-control" [(ngModel)]="productObj.productImageUrl">
+        </div>
+        <div class="col-6">
+          <label>UserID</label>
+          <input type="text" class="form-control" [(ngModel)]="productObj.userId">
+        </div>
+       <div class="col-6 mt-2 text-center">
+  <button class="btn btn-success" *ngIf="!productObj.productId" (click)="onSave()">Create Product</button>
+  
+</div>
+
+
+        <div class="col-6 text-center">
+          <button class="btn btn-secondary" (click)="resetForm()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2c3e50;
+  padding: 10px 20px;
+  color: white;
+}
+
+.logo {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  background: white;
+  list-style: none;
+  padding: 5px 0;
+  min-width: 150px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.dropdown-menu li a {
+  color: black;
+  padding: 8px 12px;
+  display: block;
+}
+
+.dropdown-menu li a:hover {
+  background: #f1f1f1;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+}
+
+.search-bar input {
+  padding: 5px;
+  border-radius: 3px;
+  border: none;
+}
+
+.search-bar button {
+  padding: 5px 8px;
+  border: none;
+  margin-left: 5px;
+  background: #3498db;
+  color: white;
+  border-radius: 3px;
+  cursor: pointer;
+}

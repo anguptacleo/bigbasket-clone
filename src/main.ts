@@ -1,6 +1,16 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { AppComponent } from './app/app.component';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
 
-bootstrapApplication(AppComponent, appConfig)
-  .catch((err) => console.error(err));
+import 'bootstrap/dist/css/bootstrap.min.css';
+
+
+import { AppComponent } from './app/app.component';
+import { routes } from './app/app.routes'; // <-- Import your routes here
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideHttpClient(),
+    provideRouter(routes) // <-- Now routes is defined
+  ]
+}).catch(err => console.error(err));
